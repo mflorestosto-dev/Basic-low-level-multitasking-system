@@ -1,0 +1,8 @@
+{
+  "files.associations": {
+    "gic.h": "c",
+    "timer.h": "c",
+    "tareas.h": "c",
+    "console_utils.h": "c"
+  }
+}

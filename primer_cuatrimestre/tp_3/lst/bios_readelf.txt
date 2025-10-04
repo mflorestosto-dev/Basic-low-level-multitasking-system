@@ -1,0 +1,271 @@
+Encabezado ELF:
+  Mágico:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Clase:                             ELF32
+  Datos:                             complemento a 2, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  Versión ABI:                       0
+  Tipo:                              EXEC (Fichero ejecutable)
+  Máquina:                           ARM
+  Versión:                           0x1
+  Dirección del punto de entrada:               0x70010000
+  Inicio de encabezados de programa:          52 (bytes en el fichero)
+  Inicio de encabezados de sección:          34584 (bytes en el fichero)
+  Opciones:                          0x5000400, Version5 EABI, hard-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         19
+  Section header string table index: 18
+
+Encabezados de Sección:
+  [Nr] Nombre            Tipo            Direc    Desp   Tam    ES Opt En Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        70010000 001000 001ca4 00  AX  0   0 16
+  [ 2] .rodata           PROGBITS        70011ca4 002ca4 0000e2 00   A  0   0  4
+  [ 3] .data             PROGBITS        70011d88 002d88 0000cc 00  WA  0   0  4
+  [ 4] .bss              NOBITS          70011e54 002e54 000004 00  WA  0   0  4
+  [ 5] .stack            NOBITS          70020000 003000 004a00 00  WA  0   0  1
+  [ 6] .debug_info       PROGBITS        00000000 002e54 001b79 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        00000000 0049cd 000b63 00      0   0  1
+  [ 8] .debug_aranges    PROGBITS        00000000 005530 0001d0 00      0   0  8
+  [ 9] .debug_rnglists   PROGBITS        00000000 005700 00010a 00      0   0  1
+  [10] .debug_line       PROGBITS        00000000 00580a 000dcf 00      0   0  1
+  [11] .debug_str        PROGBITS        00000000 0065d9 000905 01  MS  0   0  1
+  [12] .comment          PROGBITS        00000000 006ede 000026 01  MS  0   0  1
+  [13] .ARM.attributes   ARM_ATTRIBUTES  00000000 006f04 000035 00      0   0  1
+  [14] .debug_frame      PROGBITS        00000000 006f3c 00044c 00      0   0  4
+  [15] .debug_line_str   PROGBITS        00000000 007388 00007e 01  MS  0   0  1
+  [16] .symtab           SYMTAB          00000000 007408 000b60 10     17  96  4
+  [17] .strtab           STRTAB          00000000 007f68 0006ec 00      0   0  1
+  [18] .shstrtab         STRTAB          00000000 008654 0000c1 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+
+No hay grupos de sección en este fichero.
+
+Encabezados de Programa:
+  Tipo           Desplaz  DirVirt    DirFísica  TamFich TamMem  Opt Alin
+  LOAD           0x001000 0x70010000 0x70010000 0x01e54 0x01e58 RWE 0x1000
+  LOAD           0x000000 0x70020000 0x70020000 0x00000 0x04a00 RW  0x1000
+
+ Asignación de Sección a Segmento:
+  Segmento Secciones...
+   00     .text .rodata .data .bss 
+   01     .stack 
+
+No hay sección dinámica en este fichero.
+
+No hay reubicaciones en este fichero.
+
+No hay secciones de desenrollado en este fichero.
+
+Symbol table '.symtab' contains 182 entries:
+   Num:    Valor  Tam  Tipo    Unión  Vis      Nombre Ind
+     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 70010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 70011ca4     0 SECTION LOCAL  DEFAULT    2 .rodata
+     3: 70011d88     0 SECTION LOCAL  DEFAULT    3 .data
+     4: 70011e54     0 SECTION LOCAL  DEFAULT    4 .bss
+     5: 70020000     0 SECTION LOCAL  DEFAULT    5 .stack
+     6: 00000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
+     7: 00000000     0 SECTION LOCAL  DEFAULT    7 .debug_abbrev
+     8: 00000000     0 SECTION LOCAL  DEFAULT    8 .debug_aranges
+     9: 00000000     0 SECTION LOCAL  DEFAULT    9 .debug_rnglists
+    10: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_line
+    11: 00000000     0 SECTION LOCAL  DEFAULT   11 .debug_str
+    12: 00000000     0 SECTION LOCAL  DEFAULT   12 .comment
+    13: 00000000     0 SECTION LOCAL  DEFAULT   13 .ARM.attributes
+    14: 00000000     0 SECTION LOCAL  DEFAULT   14 .debug_frame
+    15: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_line_str
+    16: 00000000     0 FILE    LOCAL  DEFAULT  ABS reset_vector.o
+    17: 70010000     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    18: 00000000     0 FILE    LOCAL  DEFAULT  ABS board_init.c
+    19: 70011e54     0 NOTYPE  LOCAL  DEFAULT    4 $d
+    20: 70010004     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    21: 00000000     0 FILE    LOCAL  DEFAULT  ABS gic.c
+    22: 70010038     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    23: 00000000     0 FILE    LOCAL  DEFAULT  ABS startup.o
+    24: 700100b4     0 NOTYPE  LOCAL  DEFAULT    1 _table_isr
+    25: 700100d4     0 NOTYPE  LOCAL  DEFAULT    1 literal_reset_vector
+    26: 700100b4     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    27: 700100d8     0 NOTYPE  LOCAL  DEFAULT    1 literal_undef_handler
+    28: 700100dc     0 NOTYPE  LOCAL  DEFAULT    1 literal_svc_handler
+    29: 700100e0     0 NOTYPE  LOCAL  DEFAULT    1 literal_prefetch[...]
+    30: 700100e4     0 NOTYPE  LOCAL  DEFAULT    1 literal_data_abort
+    31: 700100e8     0 NOTYPE  LOCAL  DEFAULT    1 literal_reserved[...]
+    32: 700100ec     0 NOTYPE  LOCAL  DEFAULT    1 literal_irq_handler
+    33: 700100f0     0 NOTYPE  LOCAL  DEFAULT    1 literal_fiq_handler
+    34: 700100d4     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    35: 700100f4     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    36: 70010100     0 NOTYPE  LOCAL  DEFAULT    1 _copy_loop
+    37: 00000010     0 NOTYPE  LOCAL  DEFAULT  ABS USR_MODE
+    38: 00000011     0 NOTYPE  LOCAL  DEFAULT  ABS FIQ_MODE
+    39: 00000012     0 NOTYPE  LOCAL  DEFAULT  ABS IRQ_MODE
+    40: 00000013     0 NOTYPE  LOCAL  DEFAULT  ABS SVC_MODE
+    41: 00000017     0 NOTYPE  LOCAL  DEFAULT  ABS ABT_MODE
+    42: 0000001b     0 NOTYPE  LOCAL  DEFAULT  ABS UND_MODE
+    43: 0000001f     0 NOTYPE  LOCAL  DEFAULT  ABS SYS_MODE
+    44: 000000c0     0 NOTYPE  LOCAL  DEFAULT  ABS MASK
+    45: 70010110     0 NOTYPE  LOCAL  DEFAULT    1 _stack_init
+    46: 70010140     0 NOTYPE  LOCAL  DEFAULT    1 _board_init
+    47: 7001014c     0 NOTYPE  LOCAL  DEFAULT    1 _irq_enable
+    48: 70010150     0 NOTYPE  LOCAL  DEFAULT    1 _idle
+    49: 70010158     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    50: 00000000     0 FILE    LOCAL  DEFAULT  ABS timer.c
+    51: 7001017c     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    52: 00000000     0 FILE    LOCAL  DEFAULT  ABS handlers.o
+    53: 70010200     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    54: 70010204     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    55: 70010210     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    56: 7001023c     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    57: 70010240     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    58: 70010244     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    59: 70010250     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    60: 70010254     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    61: 70010260     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    62: 70010264     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    63: 70010270     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    64: 700102a0     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    65: 00000000     0 FILE    LOCAL  DEFAULT  ABS tareas.c
+    66: 70011cf4     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    67: 7001059c     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    68: 700102a4     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    69: 7001037c     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    70: 70010490     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    71: 00000000     0 FILE    LOCAL  DEFAULT  ABS console_utils.c
+    72: 70011ca4     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    73: 70011cb8     4 OBJECT  LOCAL  DEFAULT    2 g_pcHex
+    74: 700105d8     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    75: 700106f0     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    76: 70010774     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    77: 7001174c     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    78: 00000000     0 FILE    LOCAL  DEFAULT  ABS kernel_handler_irq.c
+    79: 70010bdc     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    80: 00000000     0 FILE    LOCAL  DEFAULT  ABS kernel_handler_svc.c
+    81: 70011cc8     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    82: 70010c84     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    83: 00000000     0 FILE    LOCAL  DEFAULT  ABS scheduler.c
+    84: 70011d88     0 NOTYPE  LOCAL  DEFAULT    3 $d
+    85: 70010ce0     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    86: 00000000     0 FILE    LOCAL  DEFAULT  ABS uart.c
+    87: 700112ec     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    88: 70011328     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    89: 70011338     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    90: 00000000     0 FILE    LOCAL  DEFAULT  ABS _divsi3.o
+    91: 70011b58     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    92: 70011b60     0 NOTYPE  LOCAL  DEFAULT    1 .divsi3_skip_div[...]
+    93: 0000043c     0 NOTYPE  LOCAL  DEFAULT   14 $d
+    94: 00000000     0 FILE    LOCAL  DEFAULT  ABS _dvmd_tls.o
+    95: 70011ca0     0 NOTYPE  LOCAL  DEFAULT    1 $a
+    96: 00000200     0 NOTYPE  GLOBAL DEFAULT  ABS FIQ_STACK_SIZE
+    97: 70011d8c     4 OBJECT  GLOBAL DEFAULT    3 tarea_actual
+    98: 70011e24    16 OBJECT  GLOBAL DEFAULT    3 task_stack_IRQ
+    99: 70022200     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea1_st[...]
+   100: 70021800     0 NOTYPE  GLOBAL DEFAULT    5 __stack_top_abt__
+   101: 70022600     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea2_st[...]
+   102: 00000400     0 NOTYPE  GLOBAL DEFAULT  ABS TASK1_SIZE
+   103: 70023a00     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea3_st[...]
+   104: 7001185c   176 FUNC    GLOBAL DEFAULT    1 reverse
+   105: 70010ce0   996 FUNC    GLOBAL DEFAULT    1 __scheduler_init
+   106: 70022e00     0 NOTYPE  GLOBAL DEFAULT    5 __task_idle_stac[...]
+   107: 70011604   112 FUNC    GLOBAL DEFAULT    1 uart_geth
+   108: 7001059c    60 FUNC    GLOBAL DEFAULT    1 tarea_idle
+   109: 70011e44    16 OBJECT  GLOBAL DEFAULT    3 task_stack_SYS
+   110: 70022a00     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea3_st[...]
+   111: 70021600     0 NOTYPE  GLOBAL DEFAULT    5 __stack_top_fiq__
+   112: 70011674    88 FUNC    GLOBAL DEFAULT    1 print_f
+   113: 00000200     0 NOTYPE  GLOBAL DEFAULT  ABS IRQ_STACK_SIZE
+   114: 70011e54     0 NOTYPE  GLOBAL DEFAULT    4 __bss_start__
+   115: 00000400     0 NOTYPE  GLOBAL DEFAULT  ABS TASK2_SIZE
+   116: 00000400     0 NOTYPE  GLOBAL DEFAULT  ABS TASK3_SIZE
+   117: 700110c4   552 FUNC    GLOBAL DEFAULT    1 __scheduler
+   118: 70010260     0 NOTYPE  GLOBAL DEFAULT    1 handler_reserved
+   119: 70011afc    92 FUNC    GLOBAL DEFAULT    1 umod
+   120: 70010c84    92 FUNC    GLOBAL DEFAULT    1 __kernel_handler_svc
+   121: 70010000     0 NOTYPE  GLOBAL DEFAULT  ABS _PUBLIC_RAM_INIT
+   122: 70011d94   112 OBJECT  GLOBAL DEFAULT    3 tcb_tareas
+   123: 7001017c   124 FUNC    GLOBAL DEFAULT    1 __timer_init
+   124: 70011e04    16 OBJECT  GLOBAL DEFAULT    3 task_ticks
+   125: 700113f8   148 FUNC    GLOBAL DEFAULT    1 xtoi
+   126: 70011a8c   112 FUNC    GLOBAL DEFAULT    1 udiv
+   127: 7001190c   384 FUNC    GLOBAL DEFAULT    1 my_itoa
+   128: 00000200     0 NOTYPE  GLOBAL DEFAULT  ABS ABT_STACK_SIZE
+   129: 70010bdc   168 FUNC    GLOBAL DEFAULT    1 __kernel_handler_irq
+   130: 70010250     0 NOTYPE  GLOBAL DEFAULT    1 handler_data_abort
+   131: 70011b58     0 FUNC    GLOBAL HIDDEN     1 __aeabi_idiv
+   132: 70010490   268 FUNC    GLOBAL DEFAULT    1 tarea_3
+   133: 70021200     0 NOTYPE  GLOBAL DEFAULT    5 __stack_top_svc__
+   134: 70011e58     0 NOTYPE  GLOBAL DEFAULT    4 __bss_end__
+   135: 70011e34    16 OBJECT  GLOBAL DEFAULT    3 task_stack_SVC
+   136: 70024200     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea1_st[...]
+   137: 7001174c   120 FUNC    GLOBAL DEFAULT    1 my_strcpy
+   138: 700100f4     0 NOTYPE  GLOBAL DEFAULT    1 _start
+   139: 70011e54     4 OBJECT  GLOBAL DEFAULT    4 direccion_uart0
+   140: 70011d90     4 OBJECT  GLOBAL DEFAULT    3 tarea_sp
+   141: 70010038   124 FUNC    GLOBAL DEFAULT    1 __gic_init
+   142: 70011ca0     4 FUNC    WEAK   HIDDEN     1 __aeabi_ldiv0
+   143: 70010004    52 FUNC    GLOBAL DEFAULT    1 board_init
+   144: 70011554    68 FUNC    GLOBAL DEFAULT    1 uart_getc
+   145: 700102a0     0 NOTYPE  GLOBAL DEFAULT    1 handler_FIQ
+   146: 00000400     0 NOTYPE  GLOBAL DEFAULT  ABS IDLE_TASK_SIZE
+   147: 00001000     0 NOTYPE  GLOBAL DEFAULT  ABS SYS_STACK_SIZE
+   148: 70011508    76 FUNC    GLOBAL DEFAULT    1 uart_putc
+   149: 70021a00     0 NOTYPE  GLOBAL DEFAULT    5 __stack_top_und__
+   150: 70021e00     0 NOTYPE  GLOBAL DEFAULT    5 __task_idle_stac[...]
+   151: 70021400     0 NOTYPE  GLOBAL DEFAULT    5 __stack_top_irq__
+   152: 700112ec   268 FUNC    GLOBAL DEFAULT    1 __uart_init
+   153: 70011b58   296 FUNC    GLOBAL HIDDEN     1 __divsi3
+   154: 70024a00     0 NOTYPE  GLOBAL DEFAULT    5 __system_stack_end__
+   155: 70011598   108 FUNC    GLOBAL DEFAULT    1 uart_puth
+   156: 7001148c   124 FUNC    GLOBAL DEFAULT    1 itox
+   157: 700105d8  1444 FUNC    GLOBAL DEFAULT    1 Printf
+   158: 70024a00     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea3_st[...]
+   159: 700102a4   216 FUNC    GLOBAL DEFAULT    1 tarea_1
+   160: 70011d88     4 OBJECT  GLOBAL DEFAULT    3 ticks
+   161: 70010240     0 NOTYPE  GLOBAL DEFAULT    1 handler_prefetch[...]
+   162: 70023200     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea1_st[...]
+   163: 70024600     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea2_st[...]
+   164: 00000200     0 NOTYPE  GLOBAL DEFAULT  ABS SVC_STACK_SIZE
+   165: 70020000     0 NOTYPE  GLOBAL DEFAULT    5 __system_stack_s[...]
+   166: 00000200     0 NOTYPE  GLOBAL DEFAULT  ABS UND_STACK_SIZE
+   167: 70021000     0 NOTYPE  GLOBAL DEFAULT    5 __stack_top_sys__
+   168: 70010200     0 NOTYPE  GLOBAL DEFAULT    1 handler_UND
+   169: 7001037c   276 FUNC    GLOBAL DEFAULT    1 tarea_2
+   170: 70010210     0 NOTYPE  GLOBAL DEFAULT    1 handler_SVC
+   171: 700116cc   128 FUNC    GLOBAL DEFAULT    1 print_f_len
+   172: 70011e14    16 OBJECT  GLOBAL DEFAULT    3 tareas_fun
+   173: 70011ca0     4 FUNC    WEAK   HIDDEN     1 __aeabi_idiv0
+   174: 70010000     0 NOTYPE  GLOBAL DEFAULT    1 _reset_vector
+   175: 70010270     0 NOTYPE  GLOBAL DEFAULT    1 handler_IRQ
+   176: 70023e00     0 NOTYPE  GLOBAL DEFAULT    5 __task_idle_stac[...]
+   177: 700117c4   152 FUNC    GLOBAL DEFAULT    1 my_strcat
+   178: 70010b7c    96 FUNC    GLOBAL DEFAULT    1 div
+   179: 70023600     0 NOTYPE  GLOBAL DEFAULT    5 __task_tarea2_st[...]
+   180: 70011c80    32 FUNC    GLOBAL HIDDEN     1 __aeabi_idivmod
+   181: 70020000     0 NOTYPE  GLOBAL DEFAULT  ABS _PUBLIC_STACK_INIT
+
+No se encontró información de versión en este fichero.
+Attribute Section: aeabi
+Atributos de Fichero
+  Tag_CPU_name: "7-A"
+  Tag_CPU_arch: v7
+  Tag_CPU_arch_profile: Aplicación
+  Tag_ARM_ISA_use: Yes
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: VFPv3
+  Tag_Advanced_SIMD_arch: NEONv1
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8 bytes
+  Tag_ABI_enum_size: small
+  Tag_ABI_VFP_args: VFP registers
+  Tag_ABI_optimization_goals: Aggressive Debug
+  Tag_CPU_unaligned_access: v6
+  Tag_Virtualization_use: TrustZone

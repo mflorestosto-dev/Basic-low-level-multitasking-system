@@ -1,0 +1,440 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+                              obj/console_utils.o (__aeabi_idiv)
+/usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o) (__aeabi_idiv0)
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+public_ram       0x70010000         0x08000000
+public_stack     0x70020000         0x00100000
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD obj/board_init.o
+LOAD obj/console_utils.o
+LOAD obj/gic.o
+LOAD obj/handlers.o
+LOAD obj/kernel_handler_irq.o
+LOAD obj/kernel_handler_svc.o
+LOAD obj/reset_vector.o
+LOAD obj/scheduler.o
+LOAD obj/startup.o
+LOAD obj/tareas.o
+LOAD obj/timer.o
+LOAD obj/uart.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a
+                0x70010000                        _PUBLIC_RAM_INIT = 0x70010000
+                0x70020000                        _PUBLIC_STACK_INIT = 0x70020000
+                0x00001000                        SYS_STACK_SIZE = 0x1000
+                0x00000200                        IRQ_STACK_SIZE = 0x200
+                0x00000200                        FIQ_STACK_SIZE = 0x200
+                0x00000200                        ABT_STACK_SIZE = 0x200
+                0x00000200                        UND_STACK_SIZE = 0x200
+                0x00000200                        SVC_STACK_SIZE = 0x200
+                0x00000400                        TASK1_SIZE = 0x400
+                0x00000400                        TASK2_SIZE = 0x400
+                0x00000400                        TASK3_SIZE = 0x400
+                0x00000400                        IDLE_TASK_SIZE = 0x400
+                0x70010000                        . = _PUBLIC_RAM_INIT
+
+.text           0x70010000     0x1ca4
+ *(.reset*)
+ .reset         0x70010000        0x4 obj/reset_vector.o
+                0x70010000                _reset_vector
+ *(.start*)
+ .start         0x70010004       0x34 obj/board_init.o
+                0x70010004                board_init
+ .start         0x70010038       0x7c obj/gic.o
+                0x70010038                __gic_init
+ .start:        0x700100b4       0xc8 obj/startup.o
+                0x700100f4                _start
+ .start         0x7001017c       0x7c obj/timer.o
+                0x7001017c                __timer_init
+ *(.handlers*)
+ *fill*         0x700101f8        0x8 
+ .handlers      0x70010200       0xa4 obj/handlers.o
+                0x70010200                handler_UND
+                0x70010210                handler_SVC
+                0x70010240                handler_prefetch_abort
+                0x70010250                handler_data_abort
+                0x70010260                handler_reserved
+                0x70010270                handler_IRQ
+                0x700102a0                handler_FIQ
+ *(.tarea1_text*)
+ .tarea1_text   0x700102a4       0xd8 obj/tareas.o
+                0x700102a4                tarea_1
+ *(.tarea2_text*)
+ .tarea2_text   0x7001037c      0x114 obj/tareas.o
+                0x7001037c                tarea_2
+ *(.tarea3_text*)
+ .tarea3_text   0x70010490      0x10c obj/tareas.o
+                0x70010490                tarea_3
+ *(.idle_text*)
+ .idle_text     0x7001059c       0x3c obj/tareas.o
+                0x7001059c                tarea_idle
+ *(.kernel_text*)
+ .kernel_text   0x700105d8      0x604 obj/console_utils.o
+                0x700105d8                Printf
+                0x70010b7c                div
+ .kernel_text   0x70010bdc       0xa8 obj/kernel_handler_irq.o
+                0x70010bdc                __kernel_handler_irq
+ .kernel_text   0x70010c84       0x5c obj/kernel_handler_svc.o
+                0x70010c84                __kernel_handler_svc
+ .kernel_text   0x70010ce0      0x60c obj/scheduler.o
+                0x70010ce0                __scheduler_init
+                0x700110c4                __scheduler
+ .kernel_text   0x700112ec      0x460 obj/uart.o
+                0x700112ec                __uart_init
+                0x700113f8                xtoi
+                0x7001148c                itox
+                0x70011508                uart_putc
+                0x70011554                uart_getc
+                0x70011598                uart_puth
+                0x70011604                uart_geth
+                0x70011674                print_f
+                0x700116cc                print_f_len
+ *(.text*)
+ .text          0x7001174c        0x0 obj/board_init.o
+ .text          0x7001174c      0x40c obj/console_utils.o
+                0x7001174c                my_strcpy
+                0x700117c4                my_strcat
+                0x7001185c                reverse
+                0x7001190c                my_itoa
+                0x70011a8c                udiv
+                0x70011afc                umod
+ .text          0x70011b58        0x0 obj/gic.o
+ .text          0x70011b58        0x0 obj/handlers.o
+ .text          0x70011b58        0x0 obj/kernel_handler_irq.o
+ .text          0x70011b58        0x0 obj/kernel_handler_svc.o
+ .text          0x70011b58        0x0 obj/reset_vector.o
+ .text          0x70011b58        0x0 obj/scheduler.o
+ .text          0x70011b58        0x0 obj/startup.o
+ .text          0x70011b58        0x0 obj/tareas.o
+ .text          0x70011b58        0x0 obj/timer.o
+ .text          0x70011b58        0x0 obj/uart.o
+ .text          0x70011b58      0x148 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+                0x70011b58                __aeabi_idiv
+                0x70011b58                __divsi3
+                0x70011c80                __aeabi_idivmod
+ .text          0x70011ca0        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+                0x70011ca0                __aeabi_ldiv0
+                0x70011ca0                __aeabi_idiv0
+
+.rodata         0x70011ca4       0xe2
+ .rodata        0x70011ca4       0x22 obj/console_utils.o
+ *fill*         0x70011cc6        0x2 
+ .rodata        0x70011cc8       0x2c obj/kernel_handler_svc.o
+ .rodata        0x70011cf4       0x92 obj/tareas.o
+
+.glue_7         0x70011d88        0x0
+ .glue_7        0x70011d88        0x0 linker stubs
+
+.glue_7t        0x70011d88        0x0
+ .glue_7t       0x70011d88        0x0 linker stubs
+
+.vfp11_veneer   0x70011d88        0x0
+ .vfp11_veneer  0x70011d88        0x0 linker stubs
+
+.v4_bx          0x70011d88        0x0
+ .v4_bx         0x70011d88        0x0 linker stubs
+
+.iplt           0x70011d88        0x0
+ .iplt          0x70011d88        0x0 obj/board_init.o
+
+.rel.dyn        0x70011d88        0x0
+ .rel.iplt      0x70011d88        0x0 obj/board_init.o
+
+.data           0x70011d88       0xcc
+ *(.data*)
+ .data          0x70011d88        0x0 obj/board_init.o
+ .data          0x70011d88        0x0 obj/console_utils.o
+ .data          0x70011d88        0x0 obj/gic.o
+ .data          0x70011d88        0x0 obj/handlers.o
+ .data          0x70011d88        0x0 obj/kernel_handler_irq.o
+ .data          0x70011d88        0x0 obj/kernel_handler_svc.o
+ .data          0x70011d88        0x0 obj/reset_vector.o
+ .data          0x70011d88       0xcc obj/scheduler.o
+                0x70011d88                ticks
+                0x70011d8c                tarea_actual
+                0x70011d90                tarea_sp
+                0x70011d94                tcb_tareas
+                0x70011e04                task_ticks
+                0x70011e14                tareas_fun
+                0x70011e24                task_stack_IRQ
+                0x70011e34                task_stack_SVC
+                0x70011e44                task_stack_SYS
+ .data          0x70011e54        0x0 obj/startup.o
+ .data          0x70011e54        0x0 obj/tareas.o
+ .data          0x70011e54        0x0 obj/timer.o
+ .data          0x70011e54        0x0 obj/uart.o
+ .data          0x70011e54        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .data          0x70011e54        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.igot.plt       0x70011e54        0x0
+ .igot.plt      0x70011e54        0x0 obj/board_init.o
+
+.bss            0x70011e54        0x4
+                0x70011e54                        . = ALIGN (0x4)
+                0x70011e54                        __bss_start__ = .
+ *(.bss*)
+ .bss           0x70011e54        0x4 obj/board_init.o
+                0x70011e54                direccion_uart0
+ .bss           0x70011e58        0x0 obj/console_utils.o
+ .bss           0x70011e58        0x0 obj/gic.o
+ .bss           0x70011e58        0x0 obj/handlers.o
+ .bss           0x70011e58        0x0 obj/kernel_handler_irq.o
+ .bss           0x70011e58        0x0 obj/kernel_handler_svc.o
+ .bss           0x70011e58        0x0 obj/reset_vector.o
+ .bss           0x70011e58        0x0 obj/scheduler.o
+ .bss           0x70011e58        0x0 obj/startup.o
+ .bss           0x70011e58        0x0 obj/tareas.o
+ .bss           0x70011e58        0x0 obj/timer.o
+ .bss           0x70011e58        0x0 obj/uart.o
+ .bss           0x70011e58        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .bss           0x70011e58        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+                0x70011e58                        __bss_end__ = .
+                0x70020000                        . = _PUBLIC_STACK_INIT
+
+.stack          0x70020000     0x4a00
+                0x70020000                        __system_stack_start__ = .
+                0x70021000                        . = (. + SYS_STACK_SIZE)
+ *fill*         0x70020000     0x1000 
+                0x70021000                        . = ALIGN (0x4)
+                0x70021000                        __stack_top_sys__ = .
+                0x70021200                        . = (. + SVC_STACK_SIZE)
+ *fill*         0x70021000      0x200 
+                0x70021200                        . = ALIGN (0x4)
+                0x70021200                        __stack_top_svc__ = .
+                0x70021400                        . = (. + IRQ_STACK_SIZE)
+ *fill*         0x70021200      0x200 
+                0x70021400                        . = ALIGN (0x4)
+                0x70021400                        __stack_top_irq__ = .
+                0x70021600                        . = (. + FIQ_STACK_SIZE)
+ *fill*         0x70021400      0x200 
+                0x70021600                        . = ALIGN (0x4)
+                0x70021600                        __stack_top_fiq__ = .
+                0x70021800                        . = (. + ABT_STACK_SIZE)
+ *fill*         0x70021600      0x200 
+                0x70021800                        . = ALIGN (0x4)
+                0x70021800                        __stack_top_abt__ = .
+                0x70021a00                        . = (. + UND_STACK_SIZE)
+ *fill*         0x70021800      0x200 
+                0x70021a00                        . = ALIGN (0x4)
+                0x70021a00                        __stack_top_und__ = .
+                0x70021e00                        . = (. + IDLE_TASK_SIZE)
+ *fill*         0x70021a00      0x400 
+                0x70021e00                        . = ALIGN (0x4)
+                0x70021e00                        __task_idle_stack_top_irq__ = .
+                0x70022200                        . = (. + TASK1_SIZE)
+ *fill*         0x70021e00      0x400 
+                0x70022200                        . = ALIGN (0x4)
+                0x70022200                        __task_tarea1_stack_top_irq__ = .
+                0x70022600                        . = (. + TASK2_SIZE)
+ *fill*         0x70022200      0x400 
+                0x70022600                        . = ALIGN (0x4)
+                0x70022600                        __task_tarea2_stack_top_irq__ = .
+                0x70022a00                        . = (. + TASK3_SIZE)
+ *fill*         0x70022600      0x400 
+                0x70022a00                        . = ALIGN (0x4)
+                0x70022a00                        __task_tarea3_stack_top_irq__ = .
+                0x70022e00                        . = (. + IDLE_TASK_SIZE)
+ *fill*         0x70022a00      0x400 
+                0x70022e00                        . = ALIGN (0x4)
+                0x70022e00                        __task_idle_stack_top_svc__ = .
+                0x70023200                        . = (. + TASK1_SIZE)
+ *fill*         0x70022e00      0x400 
+                0x70023200                        . = ALIGN (0x4)
+                0x70023200                        __task_tarea1_stack_top_svc__ = .
+                0x70023600                        . = (. + TASK2_SIZE)
+ *fill*         0x70023200      0x400 
+                0x70023600                        . = ALIGN (0x4)
+                0x70023600                        __task_tarea2_stack_top_svc__ = .
+                0x70023a00                        . = (. + TASK3_SIZE)
+ *fill*         0x70023600      0x400 
+                0x70023a00                        . = ALIGN (0x4)
+                0x70023a00                        __task_tarea3_stack_top_svc__ = .
+                0x70023e00                        . = (. + IDLE_TASK_SIZE)
+ *fill*         0x70023a00      0x400 
+                0x70023e00                        . = ALIGN (0x4)
+                0x70023e00                        __task_idle_stack_top_sys__ = .
+                0x70024200                        . = (. + TASK1_SIZE)
+ *fill*         0x70023e00      0x400 
+                0x70024200                        . = ALIGN (0x4)
+                0x70024200                        __task_tarea1_stack_top_sys__ = .
+                0x70024600                        . = (. + TASK2_SIZE)
+ *fill*         0x70024200      0x400 
+                0x70024600                        . = ALIGN (0x4)
+                0x70024600                        __task_tarea2_stack_top_sys__ = .
+                0x70024a00                        . = (. + TASK3_SIZE)
+ *fill*         0x70024600      0x400 
+                0x70024a00                        . = ALIGN (0x4)
+                0x70024a00                        __task_tarea3_stack_top_sys__ = .
+                0x70024a00                        __system_stack_end__ = .
+OUTPUT(obj/bios.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0x1b79
+ .debug_info    0x00000000      0x235 obj/board_init.o
+ .debug_info    0x00000235      0x5a8 obj/console_utils.o
+ .debug_info    0x000007dd      0x2f1 obj/gic.o
+ .debug_info    0x00000ace      0x341 obj/kernel_handler_irq.o
+ .debug_info    0x00000e0f      0x136 obj/kernel_handler_svc.o
+ .debug_info    0x00000f45      0x2d1 obj/scheduler.o
+ .debug_info    0x00001216      0x309 obj/tareas.o
+ .debug_info    0x0000151f      0x214 obj/timer.o
+ .debug_info    0x00001733      0x3cc obj/uart.o
+ .debug_info    0x00001aff       0x3e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_info    0x00001b3d       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.debug_abbrev   0x00000000      0xb63
+ .debug_abbrev  0x00000000      0x12f obj/board_init.o
+ .debug_abbrev  0x0000012f      0x257 obj/console_utils.o
+ .debug_abbrev  0x00000386       0xef obj/gic.o
+ .debug_abbrev  0x00000475      0x11f obj/kernel_handler_irq.o
+ .debug_abbrev  0x00000594       0xee obj/kernel_handler_svc.o
+ .debug_abbrev  0x00000682      0x145 obj/scheduler.o
+ .debug_abbrev  0x000007c7       0xd4 obj/tareas.o
+ .debug_abbrev  0x0000089b       0xca obj/timer.o
+ .debug_abbrev  0x00000965      0x1b0 obj/uart.o
+ .debug_abbrev  0x00000b15       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_abbrev  0x00000b3d       0x26 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.debug_aranges  0x00000000      0x1d0
+ .debug_aranges
+                0x00000000       0x20 obj/board_init.o
+ .debug_aranges
+                0x00000020       0x30 obj/console_utils.o
+ .debug_aranges
+                0x00000050       0x20 obj/gic.o
+ .debug_aranges
+                0x00000070       0x20 obj/kernel_handler_irq.o
+ .debug_aranges
+                0x00000090       0x20 obj/kernel_handler_svc.o
+ .debug_aranges
+                0x000000b0       0x28 obj/scheduler.o
+ .debug_aranges
+                0x000000d8       0x38 obj/tareas.o
+ .debug_aranges
+                0x00000110       0x20 obj/timer.o
+ .debug_aranges
+                0x00000130       0x60 obj/uart.o
+ .debug_aranges
+                0x00000190       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_aranges
+                0x000001b0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.debug_rnglists
+                0x00000000      0x10a
+ .debug_rnglists
+                0x00000000       0x13 obj/board_init.o
+ .debug_rnglists
+                0x00000013       0x21 obj/console_utils.o
+ .debug_rnglists
+                0x00000034       0x13 obj/gic.o
+ .debug_rnglists
+                0x00000047       0x14 obj/kernel_handler_irq.o
+ .debug_rnglists
+                0x0000005b       0x13 obj/kernel_handler_svc.o
+ .debug_rnglists
+                0x0000006e       0x1b obj/scheduler.o
+ .debug_rnglists
+                0x00000089       0x28 obj/tareas.o
+ .debug_rnglists
+                0x000000b1       0x13 obj/timer.o
+ .debug_rnglists
+                0x000000c4       0x46 obj/uart.o
+
+.debug_line     0x00000000      0xdcf
+ .debug_line    0x00000000       0xd3 obj/board_init.o
+ .debug_line    0x000000d3      0x3d7 obj/console_utils.o
+ .debug_line    0x000004aa       0xaa obj/gic.o
+ .debug_line    0x00000554      0x106 obj/kernel_handler_irq.o
+ .debug_line    0x0000065a       0xd6 obj/kernel_handler_svc.o
+ .debug_line    0x00000730      0x1be obj/scheduler.o
+ .debug_line    0x000008ee      0x171 obj/tareas.o
+ .debug_line    0x00000a5f       0xb2 obj/timer.o
+ .debug_line    0x00000b11      0x201 obj/uart.o
+ .debug_line    0x00000d12       0x73 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_line    0x00000d85       0x4a /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.debug_str      0x00000000      0x905
+ .debug_str     0x00000000      0x905 obj/board_init.o
+                                0x225 (size before relaxing)
+ .debug_str     0x00000905      0x2f1 obj/console_utils.o
+ .debug_str     0x00000905      0x26b obj/gic.o
+ .debug_str     0x00000905      0x2e9 obj/kernel_handler_irq.o
+ .debug_str     0x00000905      0x1c8 obj/kernel_handler_svc.o
+ .debug_str     0x00000905      0x3c3 obj/scheduler.o
+ .debug_str     0x00000905      0x1e9 obj/tareas.o
+ .debug_str     0x00000905      0x27e obj/timer.o
+ .debug_str     0x00000905      0x260 obj/uart.o
+ .debug_str     0x00000905       0xa3 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_str     0x00000905       0xa6 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 obj/board_init.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 obj/console_utils.o
+ .comment       0x00000026       0x27 obj/gic.o
+ .comment       0x00000026       0x27 obj/kernel_handler_irq.o
+ .comment       0x00000026       0x27 obj/kernel_handler_svc.o
+ .comment       0x00000026       0x27 obj/scheduler.o
+ .comment       0x00000026       0x27 obj/tareas.o
+ .comment       0x00000026       0x27 obj/timer.o
+ .comment       0x00000026       0x27 obj/uart.o
+
+.ARM.attributes
+                0x00000000       0x35
+ .ARM.attributes
+                0x00000000       0x37 obj/board_init.o
+ .ARM.attributes
+                0x00000037       0x37 obj/console_utils.o
+ .ARM.attributes
+                0x0000006e       0x37 obj/gic.o
+ .ARM.attributes
+                0x000000a5       0x16 obj/handlers.o
+ .ARM.attributes
+                0x000000bb       0x37 obj/kernel_handler_irq.o
+ .ARM.attributes
+                0x000000f2       0x37 obj/kernel_handler_svc.o
+ .ARM.attributes
+                0x00000129       0x16 obj/reset_vector.o
+ .ARM.attributes
+                0x0000013f       0x37 obj/scheduler.o
+ .ARM.attributes
+                0x00000176       0x1a obj/startup.o
+ .ARM.attributes
+                0x00000190       0x37 obj/tareas.o
+ .ARM.attributes
+                0x000001c7       0x37 obj/timer.o
+ .ARM.attributes
+                0x000001fe       0x37 obj/uart.o
+ .ARM.attributes
+                0x00000235       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .ARM.attributes
+                0x00000251       0x1c /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
+
+.debug_frame    0x00000000      0x44c
+ .debug_frame   0x00000000       0x2c obj/board_init.o
+ .debug_frame   0x0000002c      0x128 obj/console_utils.o
+ .debug_frame   0x00000154       0x30 obj/gic.o
+ .debug_frame   0x00000184       0x30 obj/kernel_handler_irq.o
+ .debug_frame   0x000001b4       0x30 obj/kernel_handler_svc.o
+ .debug_frame   0x000001e4       0x58 obj/scheduler.o
+ .debug_frame   0x0000023c       0x90 obj/tareas.o
+ .debug_frame   0x000002cc       0x30 obj/timer.o
+ .debug_frame   0x000002fc      0x130 obj/uart.o
+ .debug_frame   0x0000042c       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+
+.debug_line_str
+                0x00000000       0x7e
+ .debug_line_str
+                0x00000000       0x7e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_divsi3.o)
+ .debug_line_str
+                0x0000007e       0x7e /usr/lib/gcc/arm-none-eabi/13.2.1/libgcc.a(_dvmd_tls.o)
